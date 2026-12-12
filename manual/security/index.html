@@ -111,6 +111,7 @@
   <li>In your UEFI settings, turn on <strong>TPM 2.0</strong> (often called Intel PTT or AMD fTPM) and <strong>IOMMU</strong> (Intel VT-d or AMD-Vi).</li>
   <li>Your UEFI settings must let you clear the Secure Boot keys. Some laptops, like many Razer Blades, don’t, and can’t use Secure Boot yet.</li>
   <li>The easiest way is <em>Setup &gt; Security &gt; Secure Boot</em> in the Omarchy menu (<code>Super + Space</code>), which walks you through everything below and reopens after each reboot. If that menu item isn’t there, Secure Boot isn’t available on this install.</li>
+  <li>Before Omarchy can switch from Limine to systemd-boot for Secure Boot, the disk holding your EFI system partition must use GPT. The switch stops before making changes if it finds MBR (<code>dos</code>).</li>
   <li>Run <code>omarchy-boot-backend</code> first. If it says <code>limine</code>, you have to use the menu, because it first moves your computer to systemd-boot, the boot loader Secure Boot needs. That takes two reboots and can’t be undone. The move deletes your older snapshots, and Windows may drop off the boot menu, so make sure your computer’s own boot menu can start Windows before you begin.</li>
   <li>Hibernation doesn’t work while Secure Boot is on, and some older snapshots can’t be restored.</li>
 </ul>
